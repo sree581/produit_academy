@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Exams{% endblock %}
+
+{% block content %}
+<div class="container mx-auto p-4 max-w-4xl">
+    <h1 class="text-3xl font-bold mb-6 text-center">Available Exams</h1>
+    <ul class="space-y-4">
+        {% for exam in exams %}
+        <li class="bg-gray-800 p-6 rounded-lg shadow-md hover:bg-gray-700 transition duration-300">
+            <a href="{% url 'take_exam' exam.id %}" class="block">
+                <h2 class="text-xl font-semibold text-white">{{ exam.title }}</h2>
+                <p class="text-gray-400 mt-2">{{ exam.description }}</p>
+                <div class="mt-4 flex items-center space-x-2 text-sm text-gray-500">
+                    <span>
+                        {% if exam.subscription_level == 'premium' %}
+                        <span class="text-yellow-400">Premium</span>
+                        {% elif exam.subscription_level == 'paid' %}
+                        <span class="text-blue-400">Paid</span>
+                        {% else %}
+                        <span class="text-green-400">Free</span>
+                        {% endif %}
+                    </span>
+                    <span class="text-gray-600">•</span>
+                    <span>{{ exam.questions.count }} Questions</span>
+                </div>
+            </a>
+        </li>
+        {% empty %}
+        <p class="text-center text-gray-500">No exams available for your subscription level.</p>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

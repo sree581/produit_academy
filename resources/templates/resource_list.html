@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto p-4">
+    <h1 class="text-3xl font-bold mb-6 text-center text-indigo-700">Resources</h1>
+    
+    {% if subscription_level == 'free' %}
+        <div class="bg-gray-100 border border-gray-300 p-4 rounded-lg mb-6 text-center">
+            <p class="text-gray-700">You are a free member. Unlock more content by upgrading your subscription!</p>
+        </div>
+    {% elif subscription_level == 'paid' %}
+        <div class="bg-yellow-100 border border-yellow-300 p-4 rounded-lg mb-6 text-center">
+            <p class="text-yellow-800">You are a paid member. Enjoy all your premium resources!</p>
+        </div>
+    {% else %}
+        <div class="bg-blue-100 border border-blue-300 p-4 rounded-lg mb-6 text-center">
+            <p class="text-blue-800">You are a premium member. Enjoy exclusive access!</p>
+        </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for resource in resources %}
+        <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:shadow-xl transition-shadow duration-300">
+            <h2 class="text-2xl font-semibold mb-2 text-indigo-600">{{ resource.title }}</h2>
+            <p class="text-gray-600 mb-4">{{ resource.description }}</p>
+            <span class="inline-block bg-gray-200 text-gray-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-4">
+                Access Level: {{ resource.get_subscription_level_display }}
+            </span>
+            <a href="{{ resource.file.url }}" class="block w-full text-center bg-indigo-500 text-white font-medium py-2 rounded-lg hover:bg-indigo-600 transition-colors duration-300">
+                Download Resource
+            </a>
+        </div>
+        {% empty %}
+        <p class="text-center text-gray-500 col-span-full">No resources available at your current subscription level.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
